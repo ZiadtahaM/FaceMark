@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaceMark</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>FaceMark</h1>
+<p class="desc">Project repository</p>
+
+<article><h1>FaceMark</h1>
+<p>AI-powered student attendance system using facial recognition. A NestJS REST API connects to a Python FastAPI microservice running DeepFace/TensorFlow for face embedding generation and recognition.</p>
+<h2>Why I built it</h2>
+<p>Attendance is a workflow I know from education projects. I built FaceMark to practice splitting a backend so it stays up when the AI side fails: a typed NestJS API guarded by a hand-written circuit breaker, with a separate Python recognition service that can be swapped or scaled on its own.</p>
+<h2>Verified status</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="docs/images/tests.png"><img src="docs/images/tests.png" alt="Local test run: 9 suites, 45 tests passed" style="max-width: 100%;"></a></p>
+<ul>
+<li><code class="notranslate">npm ci</code> and <code class="notranslate">npm run build</code> pass (TypeScript strict).</li>
+<li>9 Jest suites / 45 tests pass locally (auth, users, courses, attendance, vision).</li>
+<li>Not verified yet: live hosting, a real MySQL instance in production, and end-to-end recognition on real images. Hardening and deployment notes are in <a href="https://github.com/ZiadtahaM/FaceMark/pull/8" data-hovercard-type="pull_request" data-hovercard-url="/ZiadtahaM/FaceMark/pull/8/hovercard">PR #8</a>.</li>
+</ul>
+<h2>Architecture</h2>
+<pre class="notranslate"><code class="notranslate">+---------------------------------------------------------+
+|                    CLIENT (Front)                       |
++------------------------+--------------------------------+
+                         | HTTP REST
++------------------------v--------------------------------+
+|             NestJS API  (Port 3000)                     |
+|                                                         |
+|  [ Auth ]  [ Users ]  [ Courses ]  [ Attendance ]       |
+|                                                         |
+|  [ Vision Module + Circuit Breaker ]                    |
++---------------------------+-----------------------------+
+                            | HTTP (guarded by circuit breaker)
++---------------------------v-----------------------------+
+|          FastAPI AI Service  (Port 8000)                |
+|                                                         |
+|  DeepFace + TensorFlow face recognition pipeline        |
+|  WAL Engine: append-only embedding store                |
+|  /upload/batch  /recognize  /health  /embeddings        |
++---------------------------------------------------------+
+                            |
+                     +------v------+
+                     |    MySQL    |
+                     +-------------+
+</code></pre>
+<h2>Stack</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API</td>
+<td>NestJS 10, TypeScript</td>
+</tr>
+<tr>
+<td>ORM</td>
+<td>TypeORM (MySQL)</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>JWT, Passport, bcrypt</td>
+</tr>
+<tr>
+<td>AI Service</td>
+<td>FastAPI, DeepFace, TensorFlow 2.16, OpenCV</td>
+</tr>
+<tr>
+<td>Embedding Store</td>
+<td>Custom WAL engine (append-only, compaction-safe)</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>Swagger / OpenAPI (auto-generated)</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Helmet, express-rate-limit (IP-based, auth endpoints)</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>Hand-written circuit breaker - CLOSED/OPEN/HALF_OPEN states with exponential backoff and jitter</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Docker, Render (render.yaml), Cloudflare Workers</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>Modules</h2>
+<pre class="notranslate"><code class="notranslate">src/
+├── auth/          JWT auth - register, login, refresh token rotation
+├── users/         Student and instructor accounts, face embedding storage
+├── courses/       Course creation, enrollment management
+├── attendance/    Attendance records, session tracking
+├── vision/        Face registration (batch), real-time recognition
+└── common/
+    ├── resilience/  CircuitBreaker - prevents cascade failure to AI service
+    ├── interceptors/ LoggingInterceptor, TransformInterceptor
+    ├── filters/      HttpExceptionFilter
+    └── health/       /health readiness probe
+
+ai-service/
+├── app.py          FastAPI server - /upload/batch, /recognize, /health
+├── wal_engine.py   Write-Ahead Log for face embedding persistence
+└── test_wal_engine.py
+</code></pre>
+<h2>Circuit Breaker</h2>
+<p>The <code class="notranslate">VisionService</code> wraps every AI service call in a circuit breaker:</p>
+<ul>
+<li>3 consecutive failures trip the circuit to <strong>OPEN</strong></li>
+<li>OPEN state rejects calls immediately with <code class="notranslate">503</code> -" no thread pool exhaustion</li>
+<li>After 15s, transitions to <strong>HALF_OPEN</strong> to probe one canary request</li>
+<li>On success, resets to <strong>CLOSED</strong></li>
+<li>Exponential backoff: <code class="notranslate">t = random(0, min(8000ms, 500ms × 2^attempt))</code></li>
+</ul>
+<h2>API Endpoints</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td>/api/v1/auth/register</td>
+<td>Register student or instructor</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/api/v1/auth/login</td>
+<td>Login, returns JWT</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/api/v1/vision/register</td>
+<td>Upload face images for embedding</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/api/v1/vision/recognize</td>
+<td>Identify student from a frame</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>/api/v1/attendance/mark</td>
+<td>Record attendance session</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>/api/v1/attendance/:courseId</td>
+<td>Attendance report for a course</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>/health</td>
+<td>Liveness probe</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>/api/docs</td>
+<td>Swagger UI</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>Local Setup</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. Clone and install NestJS dependencies</span>
+npm install
+
+<span class="pl-c"><span class="pl-c">#</span> 2. Configure environment</span>
+cp .env.example .env
+<span class="pl-c"><span class="pl-c">#</span> Fill: DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME, JWT_SECRET, AI_SERVICE_URL</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 3. Start the AI service</span>
+<span class="pl-c1">cd</span> ai-service
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+
+<span class="pl-c"><span class="pl-c">#</span> 4. Start the NestJS API</span>
+npm run start:dev
+
+<span class="pl-c"><span class="pl-c">#</span> Swagger docs at http://localhost:3000/api/docs</span></pre></div>
+<h2>Docker</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker compose up -d</pre></div>
+<h2>License</h2>
+<p>MIT - see <a href="LICENSE">LICENSE</a>.</p></article>
+<footer><a href="https://github.com/ZiadtahaM/FaceMark">View on GitHub</a></footer>
+</main></body></html>
