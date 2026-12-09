@@ -175,10 +175,10 @@ body {
   <div class="panel">
   <h5 class="mb-4">Course-wise Attendance</h5>
   <div id="courseWiseContainer">
-    <div class="metric"><span>Mathematics</span><strong>92%</strong></div>
-    <div class="metric"><span>Physics</span><strong>85%</strong></div>
-    <div class="metric"><span>Chemistry</span><strong>88%</strong></div>
-    <div class="metric"><span>Computer Science</span><strong>90%</strong></div>
+    <div class="metric"><span>Mathematics</span><strong>&mdash;</strong></div>
+    <div class="metric"><span>Physics</span><strong>&mdash;</strong></div>
+    <div class="metric"><span>Chemistry</span><strong>&mdash;</strong></div>
+    <div class="metric"><span>Computer Science</span><strong>&mdash;</strong></div>
   </div>
 </div>
 
@@ -191,7 +191,6 @@ body {
     <div class="metric"><span>Average Attendance</span><strong>87%</strong></div>
     <div class="metric"><span>Top Course</span><strong class="text-success">Mathematics</strong></div>
     <div class="metric"><span>Students at Risk</span><strong class="text-danger">24</strong></div>
-    <div class="metric" style="background:#1e3a8a;"><span>Recognition Accuracy</span><strong>98.5%</strong></div>
   </div>
 </div>
     </div>
@@ -374,10 +373,6 @@ function renderMetrics(m) {
       <strong class="text-danger">${m.risk}</strong>
     </div>
 
-    <div class="metric" style="background:#1e3a8a;">
-      <span>Recognition Accuracy</span>
-      <strong>${m.ai}%</strong>
-    </div>
   `;
 }
 
@@ -473,8 +468,7 @@ async function loadCharts() {
     renderMetrics({
       avg: parseFloat(data.metrics?.avg || 0),
       top: data.metrics?.topCourse || "N/A",
-      risk: data.metrics?.riskStudents || 0,
-      ai: data.metrics?.aiAccuracy || "0"
+      risk: data.metrics?.riskStudents || 0
     });
 
     /* ================= WEEKLY =================
