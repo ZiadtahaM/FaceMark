@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FaceMark — Enterprise Biometric Attendance & DDIA Intelligence</title>
+    <title>FaceMark - Attendance Preview</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,12 +33,9 @@
             </a>
 
             <nav class="nav-links">
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#architecture" class="nav-link">DDIA Architecture</a>
-                <a href="http://localhost:3001/api/docs" target="_blank" class="nav-link">API Swagger</a>
-                <a href="http://localhost:3001/api/invariants" target="_blank" class="nav-link">
-                    <span class="invariant-badge">Watchdog Probe</span>
-                </a>
+                <a href="#features" class="nav-link">What this is</a>
+                <a href="#architecture" class="nav-link">No backend</a>
+                <a href="https://github.com/ZiadtahaM/FaceMark" target="_blank" class="nav-link">GitHub</a>
             </nav>
 
             <div class="nav-actions">
@@ -74,9 +71,9 @@
                     <a href="../Sign in/index.html" class="btn-primary-gradient">
                         <span>Launch App Portal &rarr;</span>
                     </a>
-                    <a href="http://localhost:3001/api/invariants" target="_blank" class="btn-glass-secondary">
-                        <i class="fas fa-shield-virus"></i>
-                        <span>Inspect Kleppmann Invariants</span>
+                    <a href="https://github.com/ZiadtahaM/FaceMark" target="_blank" class="btn-glass-secondary">
+                        <i class="fab fa-github"></i>
+                        <span>Source on GitHub</span>
                     </a>
                 </div>
 
@@ -122,101 +119,75 @@
         </div>
 
         <div class="bento-grid">
-            <!-- Bento Card 1 -->
             <div class="bento-card col-span-2">
                 <div class="card-glow"></div>
-                <div class="bento-icon"><i class="fas fa-database"></i></div>
-                <h3 class="bento-title">Bitcask Append-Only Storage Engine</h3>
+                <div class="bento-icon"><i class="fas fa-right-to-bracket"></i></div>
+                <h3 class="bento-title">Sign-in and roles</h3>
                 <p class="bento-desc">
-                    Eliminates slow, crash-vulnerable pickle rewrites. Embeddings are sequentially appended to a Write-Ahead Log 
-                    with CRC32 data integrity, $O(1)$ in-memory Keydir indexing, and atomic crash recovery.
+                    Student, staff and admin entry points, with a demo shortcut for each role. No real accounts,
+                    no real credentials.
                 </p>
                 <div class="bento-tags">
-                    <span class="bento-tag">DDIA Chapter 3</span>
-                    <span class="bento-tag">CRC32 Verified</span>
-                    <span class="bento-tag">Zero Disk Seeks</span>
+                    <span class="bento-tag">Static HTML</span>
+                    <span class="bento-tag">Sample data</span>
                 </div>
             </div>
 
-            <!-- Bento Card 2 -->
             <div class="bento-card">
                 <div class="card-glow"></div>
-                <div class="bento-icon"><i class="fas fa-fingerprint"></i></div>
-                <h3 class="bento-title">Monotonic Fencing Tokens</h3>
+                <div class="bento-icon"><i class="fas fa-user-graduate"></i></div>
+                <h3 class="bento-title">Student screens</h3>
                 <p class="bento-desc">
-                    Version columns on User, Course, and Attendance prevent zombie writes and split-brain race conditions under concurrent network latency.
+                    Attendance charts and records, filled from sample data.
                 </p>
                 <div class="bento-tags">
-                    <span class="bento-tag">Optimistic Locking</span>
-                    <span class="bento-tag">Kleppmann Ch. 8</span>
+                    <span class="bento-tag">Charts</span>
+                    <span class="bento-tag">Sample data</span>
                 </div>
             </div>
 
-            <!-- Bento Card 3 -->
             <div class="bento-card">
                 <div class="card-glow"></div>
-                <div class="bento-icon"><i class="fas fa-heartbeat"></i></div>
-                <h3 class="bento-title">Circuit Breaker & Fallback Watchdog</h3>
+                <div class="bento-icon"><i class="fas fa-chalkboard-user"></i></div>
+                <h3 class="bento-title">Staff screens</h3>
                 <p class="bento-desc">
-                    Autonomous 3-state circuit breaker wraps deep face network calls. Gracefully isolates downstream microservice degradation with exponential backoff and full jitter.
+                    Roster and attendance views for a class.
                 </p>
                 <div class="bento-tags">
-                    <span class="bento-tag">Full Jitter Backoff</span>
-                    <span class="bento-tag">Fail-Safe</span>
+                    <span class="bento-tag">Roster</span>
+                    <span class="bento-tag">Sample data</span>
                 </div>
             </div>
 
-            <!-- Bento Card 4 -->
             <div class="bento-card col-span-2">
                 <div class="card-glow"></div>
-                <div class="bento-icon"><i class="fas fa-user-lock"></i></div>
-                <h3 class="bento-title">Zero-Trust Perimeter & RBAC</h3>
+                <div class="bento-icon"><i class="fas fa-user-shield"></i></div>
+                <h3 class="bento-title">Admin screens</h3>
                 <p class="bento-desc">
-                    Strict role lockdown ensures public registrations can never escalate privileges. 
-                    Client-side inputs are sanitized with DOM XSS escaping, and API routes enforce monotonic JWT validation.
+                    User, course and report layouts for an administrator.
                 </p>
                 <div class="bento-tags">
-                    <span class="bento-tag">OWASP Top 10</span>
-                    <span class="bento-tag">Strict RBAC</span>
-                    <span class="bento-tag">DOMPurify / XSS Safe</span>
+                    <span class="bento-tag">Layouts</span>
+                    <span class="bento-tag">Sample data</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Architecture & Endpoints Deep-Dive -->
+    <!-- What this preview does not include -->
     <section class="arch-section" id="architecture">
         <div class="arch-card">
             <div class="arch-left">
-                <h2>Live Microservice Endpoints</h2>
-                <p>Verify live health, swagger schemas, and invariant watchdog probes running on your active environment:</p>
-                <div class="endpoint-list">
-                    <div class="endpoint-item">
-                        <span class="method get">GET</span>
-                        <a href="http://localhost:3001/health" target="_blank">http://localhost:3001/health</a>
-                        <span class="desc">Liveness probe</span>
-                    </div>
-                    <div class="endpoint-item">
-                        <span class="method get">GET</span>
-                        <a href="http://localhost:3001/ready" target="_blank">http://localhost:3001/ready</a>
-                        <span class="desc">Deep readiness (DB + AI)</span>
-                    </div>
-                    <div class="endpoint-item">
-                        <span class="method get">GET</span>
-                        <a href="http://localhost:3001/api/invariants" target="_blank">http://localhost:3001/api/invariants</a>
-                        <span class="desc">Kleppmann Invariant Watchdog</span>
-                    </div>
-                    <div class="endpoint-item">
-                        <span class="method get">GET</span>
-                        <a href="http://localhost:8000/storage/stats" target="_blank">http://localhost:8000/storage/stats</a>
-                        <span class="desc">Bitcask WAL storage telemetry</span>
-                    </div>
-                </div>
+                <h2>No backend in this preview</h2>
+                <p>
+                    There is no running API behind these screens, so there are no live endpoints to call.
+                    Everything on the pages is static HTML, CSS and JavaScript with sample data.
+                </p>
             </div>
             <div class="arch-right">
                 <a href="../Sign in/index.html" class="launch-card-btn">
                     <i class="fas fa-play"></i>
-                    <span>Open Authentication Gateway</span>
+                    <span>Open the Portal</span>
                 </a>
             </div>
         </div>
@@ -231,8 +202,6 @@
             </div>
             <div class="footer-links">
                 <a href="../Sign in/index.html">Sign In</a>
-                <a href="http://localhost:3001/api/docs" target="_blank">NestJS Swagger</a>
-                <a href="http://localhost:8000/docs" target="_blank">FastAPI Swagger</a>
                 <a href="https://github.com/ZiadtahaM/FaceMark" target="_blank">GitHub Repository</a>
             </div>
         </div>
