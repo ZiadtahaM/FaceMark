@@ -1,170 +1,193 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr"> 
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FaceMark - Smart Attendance System</title>
-    <link rel="stylesheet" href="home-style.css"> 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="../Responsive/responsive.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Modern Stylesheet -->
+    <link rel="stylesheet" href="home-style.css">
 </head>
 <body class="dark-mode">
-    
-    <header id="navbar">
-        <div class="logo">
-            <img src="../images/face.jpeg" alt="FaceMark Logo" class="brand-logo" style="width: 45px; height: 45px; mix-blend-mode: lighten; object-fit: contain;">
-            <div class="logo-text">
-                <div class="logo-main-title">
-                    <span class="logo-face">Face</span><span class="logo-mark">Mark</span>
+
+    <div class="ambient-glow glow-top"></div>
+    <div class="ambient-glow glow-bottom"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-container">
+        <div class="navbar-content">
+            <a href="index.html" class="nav-brand">
+                <div class="brand-logo-wrap">
+                    <i class="fas fa-fingerprint brand-logo-icon"></i>
                 </div>
-                <span class="sub-logo">Intelligent Attendance</span>
+                <div class="brand-text">
+                    <span class="brand-name">Face<span class="gradient-text">Mark</span></span>
+                    <span class="brand-sub">Attendance preview</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#what" class="nav-link">What this is</a>
+                <a href="#screens" class="nav-link">Screens</a>
+                <a href="https://github.com/ZiadtahaM/FaceMark" target="_blank" class="nav-link">GitHub</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="../Sign in/index.html" class="cta-nav-btn">
+                    <span>Open Portal</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
         </div>
-        
-        <nav>
-            <a href="#" class="design-guide">Design Guidelines</a>
-            <a href="../sign in/index.html" class="sign-in-link">
-            <button class="sign-in-btn">Sign In</button>
-            </a>
-        </nav>
     </header>
 
-    <main class="hero-section">
-        
-        <div class="content-left">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <i class="fas fa-eye"></i>
+                    <span>Front-end preview</span>
+                </div>
 
-            <h1>
-                Transform Your
-                <span class="highlight-word">Attendance</span>
-                <span class="highlight-word">System</span>
-            </h1>
+                <h1 class="hero-title">
+                    Transform Your
+                    <span class="hero-gradient-line">Attendance System</span>
+                </h1>
 
-            <p>FaceMark is a front-end preview of face-recognition attendance: a sign-in screen, a student roster and the attendance flow. No accuracy, speed or cost figures are claimed.</p>
+                <p class="hero-description">
+                    FaceMark is a front-end preview of face-recognition attendance: a sign-in screen, a student roster
+                    and the attendance flow, running on sample data. No working backend is included, and no accuracy,
+                    speed or cost figures are claimed.
+                </p>
 
-            <div class="cta-buttons">
-                <a href="../sign in/index.html" class="sign-in-link">
-                <button class="primary-btn">Get Started Free →</button>
-                </a>
-                <a href="#" class="secondary-btn">View Documentation</a>
+                <div class="hero-cta-group">
+                    <a href="../Sign in/index.html" class="btn-primary-gradient">
+                        <span>Open the Portal &rarr;</span>
+                    </a>
+                    <a href="https://github.com/ZiadtahaM/FaceMark" target="_blank" class="btn-glass-secondary">
+                        <i class="fab fa-github"></i>
+                        <span>Source on GitHub</span>
+                    </a>
+                </div>
             </div>
-        </div>
-        
-        <div class="content-right"> 
-            
-            <div class="realtime-badge">
-                <i class="fas fa-star"></i> 
-                Real-time Processing
-            </div>
 
-            <div class="stats-container"> 
-                <div class="stats-grid"> 
-                    
-                    <div class="stat-card accuracy-card">
-                        <div class="card-icon">
-                            <i class="fas fa-bolt"></i>
+            <div class="hero-right">
+                <div class="scanner-card">
+                    <div class="scanner-viewfinder">
+                        <div class="scanner-laser"></div>
+                        <div class="corner-guide top-left"></div>
+                        <div class="corner-guide top-right"></div>
+                        <div class="corner-guide bottom-left"></div>
+                        <div class="corner-guide bottom-right"></div>
+
+                        <div class="biometric-mesh-overlay">
+                            <i class="fas fa-user-astronaut face-avatar-mock"></i>
+                            <div class="target-box"></div>
                         </div>
-                        <div class="stat-label">Face recognition check-in</div>
                     </div>
 
-                    <div class="stat-card recognition-card">
-                        <div class="card-icon">
-                            <i class="fas fa-clock"></i>
+                    <div class="scanner-footer">
+                        <div class="scanner-status">
+                            <i class="fas fa-satellite-dish scanner-icon"></i>
+                            <div>
+                                <div class="scanner-label">Scanner view</div>
+                                <div class="scanner-metric">Decorative preview</div>
+                            </div>
                         </div>
-                        <div class="stat-label">Attendance flow preview</div>
-                    </div>
-
-                    <div class="stat-card users-card">
-                        <div class="card-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <div class="stat-label">Front-end preview build</div>
                     </div>
                 </div>
             </div>
-            
-            <div class="secure-tag">
-                <i class="fas fa-lock"></i>
-                Secure & Private
-            </div>
         </div>
-    </main>
+    </section>
 
-    <section class="features-section">
-        
+    <!-- What this is -->
+    <section class="features-section" id="what">
         <div class="section-header">
-            <h2>Why Choose FaceMark?</h2>
-            <p>Experience the future of attendance management</p>
-        </div>
-        
-        <div class="features-grid">
-            
-            <div class="feature-card">
-                <div class="feature-icon icon-blue">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Maximum Security</h3>
-                <p>Authentication and access control are part of the build. No certification is claimed.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon icon-yellow">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <h3>Lightning Fast</h3>
-                <p>A browser flow for face-capture attendance, with the roster and record screens around it.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon icon-purple">
-                    <i class="fas fa-chart-bar"></i>
-                </div>
-                <h3>Insightful Analytics</h3>
-                <p>Comprehensive reporting and visualization tools provide actionable insights into attendance patterns.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon icon-green">
-                    <i class="fas fa-user-friends"></i>
-                </div>
-                <h3>Multi-Role Access</h3>
-                <p>Customized dashboards for students, staff, and administrators with role-based permissions.</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon icon-cyan">
-                    <i class="fas fa-check-circle"></i>
-                </div>
-                <h3>Error Reduction</h3>
-                <p>Eliminate human errors in attendance recording with automated verification.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon icon-orange">
-                    <i class="fas fa-clock"></i>
-                </div>
-                <h3>Time Efficiency</h3>
-                <p>Save class time with instant attendance marking.</p>
-            </div>
-
+            <div class="section-tag">What this is</div>
+            <h2 class="section-title">A front-end preview, on sample data</h2>
+            <p class="section-subtitle">Screens only. No working backend, no accuracy figures, no compliance certifications.</p>
         </div>
 
-    </section>
-    
-    <section class="cta-section">
-        <div class="cta-content">
-            <h2>Ready to Get Started?</h2>
-            <p>Join thousands of institutions already using FaceMark</p>
-            <a href="#" class="cta-button">
-                Access Your Dashboard 
-                <i class="fas fa-arrow-right"></i>
-            </a>
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-camera"></i></div>
+                <h3 class="bento-title">Face recognition check-in</h3>
+                <p class="bento-desc">The capture screen for a face-recognition check-in, built as a UI.</p>
+            </div>
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-clipboard-list"></i></div>
+                <h3 class="bento-title">Attendance flow preview</h3>
+                <p class="bento-desc">The attendance screens: roster, records and the student view around them.</p>
+            </div>
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-code"></i></div>
+                <h3 class="bento-title">Front-end preview build</h3>
+                <p class="bento-desc">Static HTML, CSS and JavaScript. Sample data throughout.</p>
+            </div>
         </div>
     </section>
 
-    <footer class="main-footer">
-        <p>© 2025 FaceMark. All rights reserved.</p>
+    <!-- Screens -->
+    <section class="features-section" id="screens">
+        <div class="section-header">
+            <div class="section-tag">Screens</div>
+            <h2 class="section-title">What is in the build</h2>
+            <p class="section-subtitle">Three roles, sample data, no live recognition.</p>
+        </div>
+
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-right-to-bracket"></i></div>
+                <h3 class="bento-title">Sign-in</h3>
+                <p class="bento-desc">Student, staff and admin entry points, with a demo shortcut for each.</p>
+            </div>
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-user-graduate"></i></div>
+                <h3 class="bento-title">Student screens</h3>
+                <p class="bento-desc">Attendance charts and records, filled from sample data.</p>
+            </div>
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-chalkboard-user"></i></div>
+                <h3 class="bento-title">Staff screens</h3>
+                <p class="bento-desc">Roster and attendance views for a class.</p>
+            </div>
+            <div class="bento-card">
+                <div class="card-glow"></div>
+                <div class="bento-icon"><i class="fas fa-user-shield"></i></div>
+                <h3 class="bento-title">Admin screens</h3>
+                <p class="bento-desc">User and course management layouts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">Face<span class="gradient-text">Mark</span></span>
+                <p>A front-end preview of face-recognition attendance. Sample data, no working backend.</p>
+            </div>
+            <div class="footer-links">
+                <a href="../Sign in/index.html">Sign In</a>
+                <a href="https://github.com/ZiadtahaM/FaceMark" target="_blank">GitHub Repository</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FaceMark. Front-end preview.</p>
+        </div>
     </footer>
 
-    <script src="home-script.js"></script>
 </body>
 </html>
